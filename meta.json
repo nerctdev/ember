@@ -1,0 +1,9 @@
+{
+  "name": "Ember",
+  "description": "Guided breathing exercise with a warm campfire visual — follow the glowing ember to relax, focus, and sleep better.",
+  "date": "2026-06-03",
+  "icon": "🔥",
+  "type": "web",
+  "tech": "vite + vanilla-js + canvas-api + web-audio-api",
+  "tags": ["breathing", "meditation", "wellness", "relaxation", "mindfulness", "canvas", "web-audio"]
+}

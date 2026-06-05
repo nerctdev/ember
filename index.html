@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a1410" />
+  <meta name="description" content="Ember — guided breathing exercise with a warm campfire visual. Follow the glowing ember to relax, focus, and sleep better." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Ember · breathe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231a1410'/><circle cx='32' cy='32' r='16' fill='%23ff7a22'/><circle cx='32' cy='32' r='10' fill='%23d4541e'/><text x='32' y='56' text-anchor='middle' font-family='monospace' font-size='10' font-weight='bold' fill='%23f0e6d8'>EM</text></svg>" />
+  <script type="module" src="/src/main.js"></script>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Canvas for ember visual -->
+    <canvas id="ember-canvas"></canvas>
+
+    <!-- Phase display -->
+    <div id="phase-display">
+      <span id="phase-label">INHALE</span>
+    </div>
+
+    <!-- Breath counter -->
+    <div id="breath-counter">
+      <span id="breath-count">0</span>
+      <span id="breath-label">breaths</span>
+    </div>
+
+    <!-- Progress ring -->
+    <div id="progress-container">
+      <svg id="progress-ring" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#2a2018" stroke-width="3" />
+        <circle id="progress-arc" cx="60" cy="60" r="54" fill="none" stroke="#ff7a22" stroke-width="3"
+          stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="339.292"
+          transform="rotate(-90 60 60)" />
+      </svg>
+      <span id="time-remaining">00:00</span>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+      <button id="btn-start" class="ctrl-btn" aria-label="Start session">▶</button>
+      <button id="btn-pause" class="ctrl-btn hidden" aria-label="Pause session">⏸</button>
+      <button id="btn-reset" class="ctrl-btn" aria-label="Reset session">⟳</button>
+    </div>
+
+    <!-- Sound toggle -->
+    <div id="sound-toggle">
+      <button id="btn-sound" class="ctrl-btn small" aria-label="Toggle fire crackling sound">🔥</button>
+    </div>
+
+    <!-- Settings panel -->
+    <div id="settings">
+      <div class="setting-group">
+        <label class="setting-label">Pattern</label>
+        <div class="btn-row" id="pattern-selector">
+          <button class="opt-btn active" data-pattern="box">Box</button>
+          <button class="opt-btn" data-pattern="478">4-7-8</button>
+          <button class="opt-btn" data-pattern="simple">Simple</button>
+          <button class="opt-btn" data-pattern="custom">Custom</button>
+        </div>
+      </div>
+      <div class="setting-group" id="duration-group">
+        <label class="setting-label">Duration</label>
+        <div class="btn-row" id="duration-selector">
+          <button class="opt-btn" data-minutes="1">1m</button>
+          <button class="opt-btn active" data-minutes="3">3m</button>
+          <button class="opt-btn" data-minutes="5">5m</button>
+          <button class="opt-btn" data-minutes="10">10m</button>
+        </div>
+      </div>
+      <div id="custom-settings" class="hidden">
+        <div class="custom-row">
+          <div class="custom-field">
+            <label>Inhale</label>
+            <input type="number" id="custom-inhale" value="4" min="1" max="20" />
+            <span class="unit">s</span>
+          </div>
+          <div class="custom-field">
+            <label>Hold</label>
+            <input type="number" id="custom-hold1" value="4" min="0" max="20" />
+            <span class="unit">s</span>
+          </div>
+          <div class="custom-field">
+            <label>Exhale</label>
+            <input type="number" id="custom-exhale" value="4" min="1" max="20" />
+            <span class="unit">s</span>
+          </div>
+          <div class="custom-field">
+            <label>Hold</label>
+            <input type="number" id="custom-hold2" value="4" min="0" max="20" />
+            <span class="unit">s</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
